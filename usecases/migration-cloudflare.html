@@ -94,18 +94,21 @@
         reference documentation shows instead: <strong>ICMP is routed to the internet and bypasses
         Gateway inspection</strong>, there is <strong>no fail-open mode</strong>, HA failover can take
         <strong>up to 30 seconds</strong> for traffic to be fully restored (reference page last
-        updated 12 Oct 2026, re-checked 31 Oct 2026). QoS is thin: the Appliance's application-aware
-        <strong>"Prioritized traffic"</strong> list lets listed apps be processed first, with
-        everything else queued behind, but it classifies by DNS inspection (it does not work for
-        apps using DNS-over-HTTPS) and the docs describe <strong>no bandwidth limits, shaping or
-        per-site bandwidth-management profiles</strong> — prioritisation, not shaping. There is no
+        updated 12 Oct 2026, re-checked 31 Oct 2026). QoS was thin and partly still is: the
+        Appliance's application-aware <strong>"Prioritized traffic"</strong> list lets listed apps
+        be processed first, with everything else queued behind, but it classifies by DNS inspection
+        (it does not work for apps using DNS-over-HTTPS). Cloudflare added <strong>per-WAN upload
+        bandwidth shaping</strong> in its 25 Nov 2026 changelog — a provisioned-upload value shaped
+        to 95% of the configured figure, needing Appliance v2026.10.3+ — so "no bandwidth limits or
+        shaping documented" no longer holds; it is still upload-side only, one prioritised class
+        against a single default class, not per-site bandwidth-management profiles. There is no
         published last-mile management service either; the ISP relationship stays the customer's
         problem.
       </p>
 
       <div class="stat-row" style="margin:18px 0">
         <div class="stat-tile stat-bad"><div class="stat-value">30<span class="unit">s</span></div><div class="stat-label">Documented failover window for the Cloudflare One Appliance — with no fail-open mode</div></div>
-        <div class="stat-tile stat-bad"><div class="stat-value">0</div><div class="stat-label">Bandwidth-limit or shaping profiles documented for the Cloudflare One Appliance — only a DNS-classified priority list</div></div>
+        <div class="stat-tile stat-bad"><div class="stat-value">Nov 2026</div><div class="stat-label">Cloudflare added per-WAN upload bandwidth shaping to the Appliance — still upload-only, one priority class vs Cato's per-site QoS profiles</div></div>
         <div class="stat-tile stat-bad"><div class="stat-value">2</div><div class="stat-label">Enterprise-relevant capabilities sold as paid add-ons — Browser Isolation and dedicated egress IPs</div></div>
         <div class="stat-tile stat-good"><div class="stat-value">1</div><div class="stat-label">Converged Cato dataplane — Socket for sites, Client for users, one policy engine for WAN + internet</div></div>
       </div>
@@ -344,8 +347,10 @@
       <div class="callout" style="margin-top:16px">
         <div class="co-title">Positioning discipline</div>
         <p>Use the documented gaps accurately and stop there: ICMP bypassing Gateway from the
-        Cloudflare One Appliance, no fail-open, up-to-30-second failover, QoS limited to a DNS-classified
-        "Prioritized traffic" list with no documented bandwidth shaping, and the add-on SKUs — all sourced from Cloudflare's own docs. Do not extrapolate
+        Cloudflare One Appliance, no fail-open, up-to-30-second failover, QoS still limited to a
+        DNS-classified "Prioritized traffic" list plus (since Nov 2026) upload-only bandwidth
+        shaping — not per-site profiles — and the add-on SKUs — all sourced from Cloudflare's own
+        docs. Do not extrapolate
         beyond them, and do not attack the Cloudflare network itself: their global edge and
         web-facing ZTNA are genuinely strong. The differential is platform convergence, the SD-WAN
         edge and enterprise operational depth.</p>
@@ -625,6 +630,7 @@
             <li><a href="https://github.com/cloudflare/cf-terraforming" target="_blank" rel="noopener">cf-terraforming — Cloudflare config export (vendor tool)</a></li>
             <li><a href="https://developers.cloudflare.com/cloudflare-wan/configuration/appliance/reference/" target="_blank" rel="noopener">Cloudflare One Appliance reference (vendor docs)</a></li>
             <li><a href="https://developers.cloudflare.com/cloudflare-wan/configuration/appliance/network-options/application-based-policies/prioritized-traffic/" target="_blank" rel="noopener">Cloudflare One Appliance — Prioritized traffic (vendor docs)</a></li>
+            <li><a href="https://developers.cloudflare.com/changelog/post/2026-11-25-appliance-qos-provisioned-bandwidth/" target="_blank" rel="noopener">Cloudflare changelog — Appliance QoS: provisioned bandwidth (25 Nov 2026)</a></li>
             <li><a href="https://developers.cloudflare.com/cloudflare-one/team-and-resources/devices/cloudflare-one-client/deployment/vpn/" target="_blank" rel="noopener">Cloudflare One Client with legacy VPNs (vendor docs)</a></li>
           </ul>
         </div>
